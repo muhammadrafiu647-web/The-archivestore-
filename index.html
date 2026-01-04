@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Archive Boutique</title>
+<style>
+:root{
+  --pink:#f2a1b3;
+  --beige:#f5e6dc;
+  --dark:#333;
+  --accent:#c94b72;
+  --btn-hover:#e58da3;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',Arial,sans-serif;
+  background:var(--beige);
+  color:var(--dark);
+  scroll-behavior:smooth;
+  opacity:0;
+  animation:pageEntry 1s ease forwards;
+}
+@keyframes pageEntry{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+header{
+  background:var(--pink);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header h1{margin:0;font-size:24px;}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-weight:500;
+}
+nav a:hover{text-decoration:underline;}
+.hero{
+  background:linear-gradient(rgba(242,161,179,.8), rgba(245,230,220,.8)), url('images/bluebag.jpg') no-repeat center/cover;
+  text-align:center;
+  padding:120px 20px;
+}
+.hero h2{font-size:48px;margin-bottom:15px;}
+.hero p{font-size:20px;margin-bottom:25px;}
+.btn{
+  background:var(--pink);
+  color:white;
+  padding:12px 25px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px;
+  display:inline-block;
+  transition:0.3s;
+}
+.btn:hover{background:var(--btn-hover);}
+.container{max-width:1150px;margin:auto;padding:50px 20px;}
+section h2{text-align:center;margin-bottom:40px;}
+.products, .reviews-section{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.product-card, .review-card{
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,.1);
+  text-align:center;
+  padding:15px;
+  transition:0.4s;
+}
+.product-card:hover, .review-card:hover{transform:translateY(-8px);}
+.product-card img, .review-card img{width:100%; height:250px; object-fit:cover; border-radius:10px;}
+.product-card h3{margin:12px 0 8px 0;}
+.price{color:var(--accent); font-weight:bold;}
+button{
+  width:100%;
+  padding:10px 0;
+  background:var(--pink);
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:0.3s;
+}
+button:hover{background:var(--btn-hover);}
+footer{text-align:center;padding:25px;background:var(--pink);color:white;margin-top:40px;}
+#cartItems p{margin:6px 0;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>The Archive Boutique</h1>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#bags">Bags</a>
+  <a href="#belts">Belts</a>
+  <a href="#makeup">Makeup</a>
+  <a href="#cart">Cart</a>
+</nav>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home" class="hero">
+<h2>Luxury Curated Accessories</h2>
+<p>Pre-loved, premium quality, boutique style.</p>
+<div>
+  <a href="#bags" class="btn">Shop Bags</a>
+  <a href="#belts" class="btn">Shop Belts</a>
+  <a href="#makeup" class="btn">Shop Makeup</a>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="container reviews-section">
+<h2>Customer Reviews</h2>
+<div class="review-card">
+<img src="images/review.png" alt="review">
+<p>⭐⭐⭐⭐⭐ “Amazing quality, fast delivery, truly boutique experience!”</p>
+</div>
+</section>
+
+<!-- BAGS SECTION -->
+<section id="bags" class="container">
+<h2>Bags Collection</h2>
+<div class="products">
+  <div class="product-card">
+    <img src="images/redbag.jpg" alt="Red Bag">
+    <h3>Red Bag</h3>
+    <p class="price">Rs 2500</p>
+    <button onclick="addToCart('Red Bag',2500)">Add to Cart</button>
+  </div>
+  <div class="product-card">
+    <img src="images/bluebag.jpg" alt="Blue Bag">
+    <h3>Blue Bag</h3>
+    <p class="price">Rs 2600</p>
+    <button onclick="addToCart('Blue Bag',2600)">Add to Cart</button>
+  </div>
+</div>
+</section>
+
+<!-- BELTS SECTION -->
+<section id="belts" class="container">
+<h2>Belts Collection</h2>
+<div class="products">
+  <div class="product-card">
+    <img src="images/belt1.jpg" alt="Belt 1">
+    <h3>Belt 1</h3>
+    <p class="price">Rs 1500</p>
+    <button onclick="addToCart('Belt 1',1500)">Add to Cart</button>
+  </div>
+  <div class="product-card">
+    <img src="images/belt2.jpg" alt="Belt 2">
+    <h3>Belt 2</h3>
+    <p class="price">Rs 1700</p>
+    <button onclick="addToCart('Belt 2',1700)">Add to Cart</button>
+  </div>
+</div>
+</section>
+
+<!-- MAKEUP SECTION -->
+<section id="makeup" class="container">
+<h2>Makeup Kits Collection</h2>
+<div class="products">
+  <div class="product-card">
+    <img src="images/makeup1.jpg" alt="Makeup 1">
+    <h3>Makeup Kit 1</h3>
+    <p class="price">Rs 3000</p>
+    <button onclick="addToCart('Makeup Kit 1',3000)">Add to Cart</button>
+  </div>
+  <div class="product-card">
+    <img src="images/makeup2.jpg" alt="Makeup 2">
+    <h3>Makeup Kit 2</h3>
+    <p class="price">Rs 3200</p>
+    <button onclick="addToCart('Makeup Kit 2',3200)">Add to Cart</button>
+  </div>
+</div>
+</section>
+
+<!-- CART SECTION -->
+<section id="cart" class="container">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<p>Payment Methods:</p>
+<p>✔ Cash on Delivery</p>
+<p>✔ JazzCash / EasyPaisa: +923467942497</p>
+<p>Email: ayeshajamilrao891@gmail.com</p>
+<button onclick="placeOrder()">Place Order</button>
+</section>
+
+<footer>
+<p>© 2026 The Archive Boutique</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price){
+  cart.push({name, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name+" added to cart");
+  renderCart();
+}
+
+function renderCart(){
+  let cartDiv = document.getElementById("cartItems");
+  if(!cartDiv) return;
+  let html = "";
+  let total = 0;
+  cart.forEach(item=>{
+    html += `<p>${item.name} - Rs ${item.price}</p>`;
+    total += item.price;
+  });
+  html += `<h3>Total: Rs ${total}</h3>`;
+  cartDiv.innerHTML = html;
+}
+
+function placeOrder(){
+  if(cart.length===0){alert("Cart is empty!"); return;}
+  alert("Order placed successfully! We will contact you soon.");
+  cart = [];
+  localStorage.removeItem("cart");
+  renderCart();
+}
+
+renderCart();
+</script>
+</body>
+</html>
